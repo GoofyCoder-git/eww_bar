@@ -1,0 +1,73 @@
+.bar {
+  background-color: #1A1A37;
+  font-family: Nerd Font;
+  font-size: 20px;
+  color: #DE0606;
+  border-radius: 8px;
+}
+.line {
+  background-color: rgba(95, 82, 82, 0.452); // Color of the line
+  // width: 2px;                 // Thickness of the line
+  // height: 24px;               // ADJUST THIS for height
+  min-width: 1px;
+  min-height: 7px;
+  // Centers the line vertically within the bar
+  // align-self: center;         
+  // Adjust these for spacing on left/right
+  margin: 4px 0px 4px 16px;
+
+  // margin-right: 10px;
+
+  
+  // Optional: makes the ends of the line rounded
+  border-radius: 20px; 
+}
+.launcher {
+    padding-left: 10px;
+}
+.workspace_apps{
+  margin-left: 4px;
+  // background-color: #DE0606;
+}
+.workspace_apps {
+  .icon-button {
+    background: none;
+    border: none;
+    padding: 6px 5px;
+    transition: all 0.2s ease;
+    border-radius: 6px;
+
+    /* FOCUSED STATE: Light gradient and Underline */
+    &.focused {
+      background-image: linear-gradient(
+        to bottom,
+        rgba(172, 2, 2, 0),
+        rgba(172, 2, 2, 0.5)
+      );
+      
+      /* The Underline using box-shadow (avoids shifting layout) */
+      box-shadow: inset 0 -2px 0 0 #DE0606; 
+
+      .app-icon {
+        opacity: 1;
+      }
+    }
+
+    /* MINIMIZED STATE: Dim the icon */
+    &.minimized {
+      .app-icon {
+        opacity: 0.25;
+      }
+      /* Remove underline/gradient if minimized even if technically focused */
+      background-image: none;
+      box-shadow: none;
+    }
+
+    /* HOVER: Subtle lift */
+    &:hover:not(.focused) {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+  }
+}
+
+
